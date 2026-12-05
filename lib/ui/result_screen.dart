@@ -62,12 +62,17 @@ class _ResultScreenState extends State<ResultScreen> {
     }
   }
 
-  String _time(int ms) {
-    final s = ms / 1000;
-    final m = s ~/ 60;
-    final r = s - m * 60;
-    return '${fa(m)}:${fa(r.toStringAsFixed(1).padLeft(4, '0'))}';
-  }
+String _time(int ms) {
+  final s = ms / 1000;
+  final m = s ~/ 60;
+  final r = s - m * 60;
+  final seconds = r.toStringAsFixed(1).padLeft(4, '0');
+  final faSeconds = seconds.split('').map((c) {
+    final d = int.tryParse(c);
+    return d == null ? c : '۰۱۲۳۴۵۶۷۸۹'[d];
+  }).join();
+  return '${fa(m)}:$faSeconds';
+}
 
   Future<void> _again() async {
     final room = _s.room;
